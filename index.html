@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Undangan Rembug Muda-Mudi RT 04 Padukuhan Seneng</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <style>
+        :root {
+            --emerald: #064e3b;
+            --gold: #d4af37;
+            --gold-light: #f1e4bc;
+            --ivory: #fdfbf7;
+            --dark-wood: #2a1b0a;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--ivory);
+            color: var(--dark-wood);
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        body.dark-theme {
+            background-color: #0b1a15;
+            color: #f3f4f6;
+        }
+
+        .font-serif { font-family: 'Playfair Display', serif; }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scroll-bar-width: none; }
+
+        /* Efek Glassmorphism Premium */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+        .dark-theme .glass-card {
+            background: rgba(6, 78, 59, 0.2);
+            border: 1px solid rgba(214, 175, 55, 0.15);
+        }
+
+        /* Animasi Belah Pintu Cover */
+        .door { transition: transform 1.2s cubic-bezier(0.77, 0, 0.175, 1); }
+        .slide-left { transform: translateX(-101%); }
+        .slide-right { transform: translateX(101%); }
+
+        /* Desain Khusus Cetak/Ekspor Gambar */
+        #export-blueprint {
+            position: absolute; left: -9999px; top: -9999px;
+            width: 800px; padding: 60px;
+            background: linear-gradient(135deg, #043427 0%, #0c1a15 100%);
+            color: #fdfbf7; border: 12px double #d4af37;
+        }
+        
+        #export-blueprint table td.info-value {
+            color: #ffffff !important;
+        }
+    </style>
+</head>
+<body class="overflow-hidden antialiased">
+
+    <div id="cover-screen" class="fixed inset-0 z-50 flex overflow-hidden">
+        <div id="left-door" class="door w-1/2 h-full bg-emerald-950 flex items-center justify-end border-r border-amber-500/20 relative">
+            <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#d4af37_1px,transparent_1px)] [background-size:16px_16px]"></div>
+            <div class="text-right pr-6 md:pr-12 text-white z-10">
+                <h1 class="text-3xl md:text-6xl font-serif font-bold text-amber-400 tracking-wide">REMBUG</h1>
+                <p class="text-xs md:text-sm tracking-[0.3em] text-stone-300 uppercase mt-2">Muda-Mudi RT 04</p>
+            </div>
+        </div>
+        <div id="right-door" class="door w-1/2 h-full bg-emerald-950 flex items-center justify-start border-l border-amber-500/20 relative">
+            <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#d4af37_1px,transparent_1px)] [background-size:16px_16px]"></div>
+            <div class="text-left pl-6 md:pl-12 text-white z-10">
+                <h1 class="text-3xl md:text-6xl font-serif font-bold text-amber-400 tracking-wide">SENENG</h1>
+                <p class="text-xs md:text-sm tracking-[0.3em] text-stone-300 uppercase mt-2">RT 04 RW 07 Siraman</p>
+            </div>
+        </div>
+
+        <div id="cover-contents" class="absolute inset-0 flex flex-col items-center justify-center z-20 text-center px-4 transition-all duration-700">
+            <div class="bg-emerald-900/40 p-8 rounded-3xl backdrop-blur-md border border-amber-500/30 max-w-xl shadow-2xl">
+                <p class="text-amber-400 tracking-[0.4em] text-xs uppercase font-semibold mb-3">Rapat Internal Pemuda RT 04</p>
+                <h2 class="text-white text-lg md:text-2xl font-light mb-6">Penentuan Gagasan & Karya Kreatif<br>Rasul Tri Dusun Desa Siraman</h2>
+                <p class="text-stone-300 italic text-sm mb-8">"Saatnya Pemuda RT 04 Menentukan Aksi, Seni, dan Kreasi Terbaik Kita!"</p>
+                <button onclick="unlockUndangan()" class="cursor-pointer bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 font-bold px-8 py-4 rounded-full shadow-lg hover:scale-105 transition transform uppercase tracking-widest text-xs flex items-center gap-3 mx-auto">
+                    <i class="fas fa-comments text-base animate-pulse"></i> Buka Undangan Rembug
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="fixed bottom-6 left-6 z-40 flex flex-col gap-3">
+        <button id="audio-btn" onclick="toggleAudio()" class="w-12 h-12 rounded-full glass-card flex items-center justify-center text-amber-500 border border-amber-500/40 shadow-xl cursor-pointer hover:scale-110 transition">
+            <i id="audio-icon" class="fas fa-volume-mute"></i>
+        </button>
+        <button onclick="toggleTheme()" class="w-12 h-12 rounded-full glass-card flex items-center justify-center text-amber-500 border border-amber-500/40 shadow-xl cursor-pointer hover:scale-110 transition">
+            <i class="fas fa-adjust"></i>
+        </button>
+    </div>
+
+    <audio id="back-sound" loop preload="auto">
+        <source src="prahulayar.mp3" type="audio/mpeg">
+    </audio>
+
+
+    <main id="main-app" class="opacity-0 transition-opacity duration-1000 hidden">
+        
+        <section class="relative h-screen flex items-center justify-center overflow-hidden">
+            <div class="absolute inset-0 bg-black/60 z-10"></div>
+            <video class="absolute inset-0 w-full h-full object-cover" autoplay muted loop playsinline poster="ogohogoh1.jpg">
+                <source src="https://assets.mixkit.co/videos/preview/mixkit-beautiful-landscape-of-rice-terraces-at-sunset-41481-large.mp4" type="video/mp4">
+            </video>
+            
+            <div class="relative z-20 text-center px-4 max-w-4xl">
+                <span class="block text-amber-400 tracking-[0.6em] text-xs uppercase font-bold mb-4" data-aos="fade-down">Keluarga Besar RT 04 Padukuhan Seneng</span>
+                <h1 class="text-4xl md:text-6xl font-serif font-bold text-white mb-6 drop-shadow-lg leading-tight">
+                    REMBUG INTERNAL MUDA-MUDI
+                </h1>
+                <div class="w-24 h-1 bg-gradient-to-r from-transparent via-amber-400 to-transparent mx-auto mb-6" data-aos="zoom-in"></div>
+                <p class="text-lg md:text-xl text-stone-200 font-light tracking-wide max-w-2xl mx-auto" data-aos="fade-up" data-aos-delay="400">
+                    "Musyawarah penentuan kegiatan, seni budaya, dan kreasi yang akan kita tampilkan besok pada perayaan <span class="text-amber-300 font-semibold">Rasul Tri Dusun Desa Siraman</span>."
+                </p>
+            </div>
+            
+            <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 text-white/50 text-xs tracking-widest uppercase flex flex-col items-center gap-2">
+                Detail Musyawarah
+                <i class="fas fa-chevron-down text-amber-400 animate-bounce text-base"></i>
+            </div>
+        </section>
+
+        <section class="py-24 px-4 max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+            <div class="lg:col-span-5 space-y-6" data-aos="fade-right">
+                <div class="bg-white dark:bg-emerald-950/80 p-8 rounded-3xl shadow-xl border border-amber-500/30 backdrop-blur-sm relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-amber-500/10 rounded-bl-full flex items-center justify-center">
+                        <i class="fas fa-calendar-alt text-amber-500/40 text-xl"></i>
+                    </div>
+                    <h2 class="text-2xl font-serif font-bold text-emerald-900 dark:text-amber-400 mb-6">Waktu & Tempat</h2>
+                    
+                    <div class="space-y-6">
+                        <div class="p-3 rounded-xl bg-stone-50 dark:bg-black/30 border border-stone-100 dark:border-white/5">
+                            <span class="text-xs font-semibold text-amber-600 dark:text-amber-400 uppercase block tracking-wider mb-1">Hari & Tanggal</span>
+                            <p class="text-xl font-bold text-slate-800 dark:text-white">Sabtu, 27 Juni 2026</p>
+                        </div>
+                        <div class="p-3 rounded-xl bg-stone-50 dark:bg-black/30 border border-stone-100 dark:border-white/5">
+                            <span class="text-xs font-semibold text-amber-600 dark:text-amber-400 uppercase block tracking-wider mb-1">Waktu Kumpul</span>
+                            <p class="text-xl font-bold text-slate-800 dark:text-white">19.30 WIB - Selesai</p>
+                        </div>
+                        <div class="p-3 rounded-xl bg-stone-50 dark:bg-black/30 border border-stone-100 dark:border-white/5">
+                            <span class="text-xs font-semibold text-amber-600 dark:text-amber-400 uppercase block tracking-wider mb-1">Lokasi Rembug</span>
+                            <p class="text-xl font-bold text-emerald-800 dark:text-amber-300">Gardu RT 04 Padukuhan Seneng</p>
+                        </div>
+                        <div class="pt-4 border-t border-stone-200/60 dark:border-white/10">
+                            <span class="text-xs font-semibold text-emerald-700 dark:text-amber-400 uppercase block tracking-wider">Kategori Kehadiran</span>
+                            <p class="text-base font-medium italic text-stone-600 dark:text-stone-300 mt-1">Wajib untuk seluruh pemuda-pemudi wilayah RT 04</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-7 space-y-6" data-aos="fade-left">
+                <h2 class="text-3xl font-serif font-bold mb-6 text-emerald-900 dark:text-amber-400 flex items-center gap-3">
+                    <i class="fas fa-lightbulb text-xl text-amber-500"></i> Fokus Bahasan Pemuda RT 04
+                </h2>
+                <div class="space-y-4">
+                    <div class="flex gap-4 p-4 rounded-2xl bg-white dark:bg-emerald-950/40 shadow-sm border-l-4 border-amber-500" data-aos="fade-up">
+                        <span class="w-8 h-8 rounded-full bg-amber-100 dark:bg-black/40 flex items-center justify-center text-amber-700 dark:text-amber-400 font-bold text-sm shrink-0"><i class="fas fa-brain text-xs"></i></span>
+                        <div>
+                            <h4 class="font-bold text-lg text-slate-900 dark:text-white">Brainstorming Ide & Kegiatan</h4>
+                            <p class="text-sm text-stone-500 dark:text-stone-300">Menentukan konsep penampilan, kreasi seni, maskot, atau gunungan yang akan kita keluarkan besok mewakili RT 04.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4 p-4 rounded-2xl bg-white dark:bg-emerald-950/40 shadow-sm border-l-4 border-emerald-600 dark:border-amber-400" data-aos="fade-up" data-aos-delay="100">
+                        <span class="w-8 h-8 rounded-full bg-emerald-100 dark:bg-black/40 flex items-center justify-center text-emerald-700 dark:text-amber-400 font-bold text-sm shrink-0">✓</span>
+                        <div>
+                            <h4 class="font-bold text-lg text-slate-900 dark:text-white">Pembentukan Tim Pelaksana RT 04</h4>
+                            <p class="text-sm text-stone-500 dark:text-stone-300">Pembagian tugas internal pengerjaan properti, latihan seni, atau persiapan teknis lainnya.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4 p-4 rounded-2xl bg-white dark:bg-emerald-950/40 shadow-sm border-l-4 border-emerald-600 dark:border-amber-400" data-aos="fade-up" data-aos-delay="200">
+                        <span class="w-8 h-8 rounded-full bg-emerald-100 dark:bg-black/40 flex items-center justify-center text-emerald-700 dark:text-amber-400 font-bold text-sm shrink-0">✓</span>
+                        <div>
+                            <h4 class="font-bold text-lg text-slate-900 dark:text-white">Pemetaan Partisipasi & Anggaran</h4>
+                            <p class="text-sm text-stone-500 dark:text-stone-300">Koordinasi iuran gotong-royong swadaya pemuda serta pengerahan personel di hari pelaksanaan Rasul Tri Dusun.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-20 bg-emerald-950 text-white overflow-hidden">
+            <div class="text-center mb-12 px-4">
+                <h2 class="text-3xl md:text-5xl font-serif font-bold text-amber-400 mb-2">Semangat Kebersamaan</h2>
+                <p class="text-stone-400 text-sm tracking-widest uppercase">Portofolio & Rekam Jejak Aksi Kreatif RT 04</p>
+            </div>
+            
+            <div class="flex gap-6 overflow-x-auto px-8 pb-6 snap-x no-scrollbar">
+                <div class="min-w-[280px] md:min-w-[360px] h-[450px] rounded-3xl overflow-hidden snap-center group relative shadow-2xl shrink-0">
+                    <img src="ogohogoh1.jpg" class="w-full h-full object-cover group-hover:scale-110 transition duration-700 ease-out" alt="Karya Pemuda 1">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-6">
+                        <p class="font-bold text-lg text-amber-300">Karya Kreatif Karang Taruna I</p>
+                    </div>
+                </div>
+                <div class="min-w-[280px] md:min-w-[360px] h-[450px] rounded-3xl overflow-hidden snap-center group relative shadow-2xl shrink-0">
+                    <img src="ogohogoh2.jpg" class="w-full h-full object-cover group-hover:scale-110 transition duration-700 ease-out" alt="Karya Pemuda 2">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-6">
+                        <p class="font-bold text-lg text-amber-300">Rembug Gayeng Cari Solusi Kreatif</p>
+                    </div>
+                </div>
+                <div class="min-w-[280px] md:min-w-[360px] h-[450px] rounded-3xl overflow-hidden snap-center group relative shadow-2xl shrink-0">
+                    <img src="ogohogoh3.jpg" class="w-full h-full object-cover group-hover:scale-110 transition duration-700 ease-out" alt="Karya Pemuda 3">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-6">
+                        <p class="font-bold text-lg text-amber-300">Pawai Budaya Rasul Tahun Lalu</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-20 bg-stone-100 dark:bg-stone-900/60">
+            <div class="max-w-4xl mx-auto px-4 text-center">
+                <h3 class="text-xl tracking-widest uppercase text-stone-500 dark:text-stone-400 font-semibold mb-8">Batas Pengumpulan Ide Dimulai</h3>
+                <div id="countdown" class="flex justify-center gap-3 md:gap-6">
+                    <div class="bg-white dark:bg-emerald-950 p-4 md:p-6 rounded-2xl shadow-xl w-20 md:w-28 border border-amber-500/20">
+                        <span id="days" class="block text-2xl md:text-4xl font-bold text-emerald-800 dark:text-amber-400">00</span>
+                        <span class="text-[10px] md:text-xs uppercase text-gray-400 font-medium">Hari</span>
+                    </div>
+                    <div class="bg-white dark:bg-emerald-950 p-4 md:p-6 rounded-2xl shadow-xl w-20 md:w-28 border border-amber-500/20">
+                        <span id="hours" class="block text-2xl md:text-4xl font-bold text-emerald-800 dark:text-amber-400">00</span>
+                        <span class="text-[10px] md:text-xs uppercase text-gray-400 font-medium">Jam</span>
+                    </div>
+                    <div class="bg-white dark:bg-emerald-950 p-4 md:p-6 rounded-2xl shadow-xl w-20 md:w-28 border border-amber-500/20">
+                        <span id="minutes" class="block text-2xl md:text-4xl font-bold text-emerald-800 dark:text-amber-400">00</span>
+                        <span class="text-[10px] md:text-xs uppercase text-gray-400 font-medium">Menit</span>
+                    </div>
+                    <div class="bg-white dark:bg-emerald-950 p-4 md:p-6 rounded-2xl shadow-xl w-20 md:w-28 border border-amber-500/20">
+                        <span id="seconds" class="block text-2xl md:text-4xl font-bold text-emerald-800 dark:text-amber-400">00</span>
+                        <span class="text-[10px] md:text-xs uppercase text-gray-400 font-medium">Detik</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-24 max-w-3xl mx-auto px-4">
+            <div class="bg-emerald-900 dark:bg-emerald-950 p-8 md:p-12 rounded-[2.5rem] text-white shadow-2xl relative border border-amber-500/30">
+                <h3 class="text-3xl font-serif text-center text-amber-400 mb-2">Konfirmasi Kehadiran Rembug</h3>
+                <p class="text-center text-stone-300 text-xs tracking-wider uppercase mb-8">Kabar kehadiran menentukan kuorum & kesepakatan karya RT 04</p>
+                
+                <form id="rsvp-form" onsubmit="submitRSVP(event)" class="space-y-5">
+                    <div>
+                        <input type="text" id="rsvp-name" placeholder="Nama Lengkap Anda" class="w-full bg-white/10 border border-white/20 rounded-xl py-3 px-4 focus:outline-none focus:border-amber-400 text-sm transition" required>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <input type="text" id="rsvp-rt" value="RT 04 RW 07" readonly class="w-full bg-white/5 border border-white/10 rounded-xl py-3 px-4 text-sm text-stone-400 cursor-not-allowed">
+                        <input type="tel" id="rsvp-hp" placeholder="Nomor WhatsApp Aktif" class="w-full bg-white/10 border border-white/20 rounded-xl py-3 px-4 focus:outline-none focus:border-amber-400 text-sm transition" required>
+                    </div>
+                    <div>
+                        <select id="rsvp-status" class="w-full bg-emerald-900 border border-white/20 rounded-xl py-3 px-4 focus:outline-none focus:border-amber-400 text-sm transition text-stone-200" required>
+                            <option value="" disabled selected>Pilih Status Kehadiran</option>
+                            <option value="Hadir" class="text-slate-900">✓ Siap Hadir & Bawa Ide Kreatif</option>
+                            <option value="Belum Pasti" class="text-slate-900">? Belum Pasti</option>
+                            <option value="Tidak Hadir" class="text-slate-900">✕ Berhalangan Hadir</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="w-full cursor-pointer bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 font-bold py-3.5 rounded-xl uppercase text-xs tracking-widest shadow-md transition hover:brightness-110">
+                        Kirim Komitmen Kehadiran
+                    </button>
+                </form>
+
+                <div class="mt-8 pt-6 border-t border-white/10 text-center">
+                    <p class="text-xs tracking-widest uppercase text-amber-400 font-medium mb-3">Narahubung Konfirmasi Manual (WhatsApp):</p>
+                    <div class="flex flex-wrap justify-center gap-6 text-sm">
+                        <a href="https://wa.me/6282224179830" target="_blank" class="hover:text-amber-300 transition flex items-center gap-2 text-white">
+                            <i class="fab fa-whatsapp text-emerald-400"></i> Mas Kico (+62 822-2417-9830)
+                        </a>
+                        <a href="https://wa.me/6282260082013" target="_blank" class="hover:text-amber-300 transition flex items-center gap-2 text-white">
+                            <i class="fab fa-whatsapp text-emerald-400"></i> Mas Irul (0822-6008-2013)
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-20 bg-white dark:bg-stone-900">
+            <div class="max-w-6xl mx-auto px-4 flex flex-col lg:flex-row gap-12 items-center">
+                <div class="w-full lg:w-1/2 h-[380px] rounded-3xl overflow-hidden shadow-xl border border-stone-200 dark:border-stone-700">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3950.3117469796035!2d110.5905093!3d-7.975224!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zN8KwNTgnMzAuOCJTIDExMMKwMzUnMjUuOCJF!5e0!3m2!1sid!2sid!4v1718460000000!5m2!1sid!2sid" 
+                    class="w-full h-full border-0" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+                <div class="w-full lg:w-1/2 text-center lg:text-left space-y-6">
+                    <h3 class="text-3xl font-serif font-bold text-emerald-950 dark:text-amber-400">Titik Kumpul Pertemuan</h3>
+                    <p class="text-stone-500 dark:text-stone-300 text-sm leading-relaxed">Rembug internal ini bertempat di <strong class="text-emerald-900 dark:text-amber-300">Gardu RT 04 Padukuhan Seneng</strong> (Koordinat: -7.975224, 110.592698). Mohon kehadirannya tepat waktu demi kemajuan agenda musyawarah kita bersama.</p>
+                    
+                    <div class="flex flex-wrap justify-center lg:justify-start gap-6 items-center">
+                        <a href="https://maps.app.goo.gl/iB3GJNPuNcsw35Qv5" target="_blank" class="bg-emerald-800 text-white font-bold px-6 py-3 rounded-xl shadow-md text-xs tracking-widest uppercase flex items-center gap-2 hover:bg-emerald-700 transition">
+                            <i class="fas fa-location-arrow"></i> Buka Google Maps
+                        </a>
+                        <div class="p-2 bg-white rounded-xl border border-stone-200 inline-block shadow-md">
+                            <div id="qrcode"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-12 bg-stone-100 dark:bg-emerald-950/40 border-t border-b border-amber-500/20">
+            <div class="max-w-4xl mx-auto px-4 text-center space-y-6">
+                <h4 class="font-serif text-xl font-bold dark:text-amber-400">Unduh Arsip Cetak Fisik / Sebarkan</h4>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <button onclick="triggerExport('jpg')" class="cursor-pointer bg-emerald-800 text-white px-6 py-3 rounded-xl text-xs font-bold tracking-widest uppercase hover:bg-emerald-700 transition shadow flex items-center gap-2">
+                        <i class="fas fa-file-image"></i> Simpan JPG HD
+                    </button>
+                    <button onclick="triggerExport('pdf')" class="cursor-pointer bg-amber-600 text-white px-6 py-3 rounded-xl text-xs font-bold tracking-widest uppercase hover:bg-amber-500 transition shadow flex items-center gap-2">
+                        <i class="fas fa-file-pdf"></i> Simpan PDF A4
+                    </button>
+                    <button onclick="window.print()" class="cursor-pointer bg-stone-800 text-white px-6 py-3 rounded-xl text-xs font-bold tracking-widest uppercase hover:bg-stone-700 transition shadow flex items-center gap-2">
+                        <i class="fas fa-print"></i> Cetak Lembaran
+                    </button>
+                </div>
+                <div class="flex justify-center gap-5 pt-4 text-sm font-semibold">
+                    <button onclick="shareInvite('wa')" class="hover:scale-105 transition cursor-pointer bg-emerald-700 text-white px-4 py-2 rounded-lg flex items-center gap-2">
+                        <i class="fab fa-whatsapp"></i> Bagikan Ke Grup WA
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <footer class="py-24 text-center px-4">
+            <div class="max-w-2xl mx-auto space-y-6" data-aos="zoom-in">
+                <p class="text-2xl font-serif italic text-emerald-900 dark:text-amber-300">
+                    "Partisipasi Anda menentukan performa dan nama baik RT 04 di hadapan seluruh warga Desa Siraman. Satu ide dari Anda sangat berharga."
+                </p>
+                <div class="w-16 h-0.5 bg-amber-500 mx-auto"></div>
+                <div class="text-sm space-y-1 text-stone-500 dark:text-stone-300">
+                    <p class="font-bold uppercase tracking-wider text-xs text-stone-400">Hormat Kami,</p>
+                    <p class="text-lg font-bold text-slate-900 dark:text-white">Pengurus Muda-Mudi RT 04</p>
+                    <p>Padukuhan Seneng, Desa Siraman</p>
+                </div>
+            </div>
+        </footer>
+
+    </main>
+
+    <div id="export-blueprint">
+        <div style="text-align: center; border-bottom: 2px solid #d4af37; padding-bottom: 24px; margin-bottom: 30px;">
+            <h1 style="font-family: 'Playfair Display', serif; font-size: 28px; color: #d4af37; margin-bottom: 4px; text-transform: uppercase;">UNDANGAN REMBUG INTERNAL MUDA-MUDI</h1>
+            <h2 style="font-size: 18px; letter-spacing: 2px; font-weight: 300;">PADUKUHAN SENENG RT 04 RW 07</h2>
+        </div>
+        <div style="font-size: 15px; line-height: 1.8; color: #fdfbf7;">
+            <p style="margin-bottom: 20px;">Assalamu'alaikum Warahmatullahi Wabarakatuh,</p>
+            <p style="margin-bottom: 24px; text-align: justify;">Mengharap kehadiran seluruh rekan-rekan pemuda dan pemudi khusus wilayah RT 04 Padukuhan Seneng untuk berkumpul dalam rangka musyawarah penentuan kegiatan, konsep karya, serta kreasi budaya yang akan kita usung mewakili RT 04 pada perayaan Rasul Tri Dusun Desa Siraman:</p>
+            
+            <table style="width: 100%; font-size: 16px; margin: 20px 0; background: rgba(255,255,255,0.05); padding: 20px; border-radius: 12px;">
+                <tr><td width="160" style="color: #d4af37; font-weight: bold; padding: 6px 0;">HARI & TANGGAL</td><td class="info-value">: Sabtu, 27 Juni 2026</td></tr>
+                <tr><td style="color: #d4af37; font-weight: bold; padding: 6px 0;">WAKTU PERTEMUAN</td><td class="info-value">: 19.30 WIB - Selesai</td></tr>
+                <tr><td style="color: #d4af37; font-weight: bold; padding: 6px 0;">LOKASI / TEMPAT</td><td class="info-value">: Gardu RT 04 Padukuhan Seneng</td></tr>
+                <tr><td style="color: #d4af37; font-weight: bold; padding: 6px 0;">AGENDA UTAMA</td><td class="info-value">: Rembug Konsep Kegiatan Rasul perwakilan RT 04</td></tr>
+            </table>
+
+            <p style="margin-top: 30px; font-style: italic; text-align: center; color: #d4af37;">"Partisipasi pemuda hari ini menentukan wajah kebersamaan kampung kita besok."</p>
+        </div>
+        <div style="margin-top: 4px; text-align: center; font-size: 12px; color: #a1a1aa;">
+            Contact Person Info: Kico (+62 822-2417-9830) | Irul (0822-6008-2013)
+        </div>
+        <div style="margin-top: 45px; text-align: right; font-size: 14px;">
+            <p>Siraman, Juni 2026</p>
+            <p style="font-weight: bold; color: #d4af37; margin-top: 4px;">Pengurus Muda-Mudi RT 04 Seneng</p>
+        </div>
+    </div>
+
+
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            AOS.init({ duration: 900, once: true });
+            
+            new QRCode(document.getElementById("qrcode"), {
+                text: "https://maps.app.goo.gl/iB3GJNPuNcsw35Qv5",
+                width: 90,
+                height: 90,
+                colorDark : "#064e3b",
+                colorLight : "#ffffff"
+            });
+        });
+
+        function unlockUndangan() {
+            document.getElementById('left-door').classList.add('slide-left');
+            document.getElementById('right-door').classList.add('slide-right');
+            document.getElementById('cover-contents').style.opacity = '0';
+            
+            setTimeout(() => {
+                document.getElementById('cover-screen').style.display = 'none';
+                const mainApp = document.getElementById('main-app');
+                mainApp.classList.remove('hidden');
+                setTimeout(() => { mainApp.style.opacity = '1'; }, 50);
+                
+                document.body.classList.remove('overflow-hidden');
+                autoPlayMusic();
+            }, 1200);
+        }
+
+        const audioInstance = document.getElementById('back-sound');
+        const audioIconNode = document.getElementById('audio-icon');
+
+        function autoPlayMusic() {
+            audioInstance.play().then(() => {
+                audioIconNode.className = 'fas fa-volume-up';
+            }).catch(err => console.log("Menunggu interaksi gesture pertama pengguna aktif."));
+        }
+
+        function toggleAudio() {
+            if (audioInstance.paused) {
+                audioInstance.play();
+                audioIconNode.className = 'fas fa-volume-up';
+            } else {
+                audioInstance.pause();
+                audioIconNode.className = 'fas fa-volume-mute';
+            }
+        }
+
+        function toggleTheme() {
+            document.body.classList.toggle('dark-theme');
+        }
+
+        const eventTimeline = new Date("June 27, 2026 19:30:00").getTime();
+        
+        const loopTimer = setInterval(() => {
+            const timeNow = new Date().getTime();
+            const timeDelta = eventTimeline - timeNow;
+            
+            if (timeDelta < 0) {
+                clearInterval(loopTimer);
+                return;
+            }
+
+            document.getElementById('days').innerText = Math.floor(timeDelta / (1000 * 60 * 60 * 24));
+            document.getElementById('hours').innerText = Math.floor((timeDelta % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            document.getElementById('minutes').innerText = Math.floor((timeDelta % (1000 * 60 * 60)) / (1000 * 60));
+            document.getElementById('seconds').innerText = Math.floor((timeDelta % (1000 * 60)) / 1000);
+        }, 1000);
+
+        function submitRSVP(event) {
+            event.preventDefault();
+            const statusSelection = document.getElementById('rsvp-status').value;
+            
+            if (statusSelection === "Hadir") {
+                confetti({
+                    particleCount: 120,
+                    spread: 80,
+                    origin: { y: 0.6 },
+                    colors: ['#064e3b', '#d4af37', '#ffffff']
+                });
+                alert("Matur nuwun, ide dan gagasanmu ditunggu rekan-rekan di Gardu RT 04!");
+            } else {
+                alert("Terima kasih atas konfirmasinya.");
+            }
+            document.getElementById('rsvp-form').reset();
+        }
+
+        function shareInvite(platform) {
+            const textContent = encodeURIComponent("Undangan Rembug Muda-Mudi RT 04 Seneng (Persiapan Event Rasul Tri Dusun Siraman) di Gardu RT 04 pada Sabtu, 27 Juni 2026. Klik link digital di bawah ini:");
+            const linkTarget = encodeURIComponent(window.location.href);
+            if(platform === 'wa') window.open(`https://api.whatsapp.com/send?text=${textContent}%20${linkTarget}`);
+        }
+
+        async function triggerExport(type) {
+            const blueprint = document.getElementById('export-blueprint');
+            const conversionParams = {
+                scale: 3, 
+                useCORS: true,
+                logging: false,
+                backgroundColor: '#043427'
+            };
+
+            try {
+                const generatedCanvas = await html2canvas(blueprint, conversionParams);
+                
+                if (type === 'jpg') {
+                    const downloadAnchor = document.createElement('a');
+                    downloadAnchor.download = 'Undangan_MudaMudi_RT04_Seneng_Siraman.jpg';
+                    downloadAnchor.href = generatedCanvas.toDataURL('image/jpeg', 0.95);
+                    downloadAnchor.click();
+                } else if (type === 'pdf') {
+                    const { jsPDF } = window.jspdf;
+                    const frameImg = generatedCanvas.toDataURL('image/jpeg', 1.0);
+                    
+                    const docPDF = new jsPDF('p', 'mm', 'a4');
+                    const xSize = docPDF.internal.pageSize.getWidth();
+                    const ySize = (generatedCanvas.height * xSize) / generatedCanvas.width;
+                    
+                    docPDF.addImage(frameImg, 'JPEG', 0, 0, xSize, ySize);
+                    docPDF.save('Undangan_MudaMudi_RT04_Seneng_Siraman.pdf');
+                }
+            } catch (error) {
+                alert("Gagal melakukan render gambar.");
+                console.error(error);
+            }
+        }
+    </script>
+</body>
+</html>
